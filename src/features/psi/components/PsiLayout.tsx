@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { LogOut, Users } from 'lucide-react';
 import { useMyRoles } from '../mentor/api';
+import { MentorIALauncher } from '../inteligencia/MentorIALauncher';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { PSI_AREAS } from '../config/navigation';
@@ -40,6 +41,7 @@ export function PsiLayout() {
         <div className="mx-auto max-w-4xl px-5 py-8 md:px-10 md:py-14 animate-fade-in"><Outlet /></div>
       </main>
 
+      <MentorIALauncher />
       <nav aria-label="Navegação principal" className="md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
         {PSI_AREAS.map((a) => (
           <NavLink key={a.slug} to={`/psi/${a.slug}`}

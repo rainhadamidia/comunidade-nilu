@@ -22,9 +22,11 @@ import { useMentorMap, useMentorMutations, useMentorOverview, useNotes, type Par
 import { buildBriefing } from '@/features/psi/mentor/engine';
 import { AlertList, Section, StatusBadge, fmtDate } from '@/features/psi/mentor/ui';
 import { cn } from '@/lib/utils';
+import { MentorIAChat } from '@/features/psi/inteligencia/MentorIAChat';
+import { SignalsPanel } from '@/features/psi/inteligencia/SignalsPanel';
 
 const TABS = [
-  ['briefing', 'Briefing'], ['mapa', 'Meu Mapa'], ['projeto', 'Projeto'], ['acoes', 'Tarefas'],
+  ['briefing', 'Briefing'], ['ia', 'Mentor IA'], ['sinais', 'Sinais'], ['mapa', 'Meu Mapa'], ['projeto', 'Projeto'], ['acoes', 'Tarefas'],
   ['diario', 'Diário'], ['evolucao', 'Evolução'], ['sessoes', 'Sessões'], ['notas', 'Notas privadas'],
 ] as const;
 type Tab = typeof TABS[number][0];
@@ -64,6 +66,8 @@ export default function MentorParticipante() {
         ))}
       </nav>
       {tab === 'briefing' && <BriefingTab p={p} />}
+      {tab === 'ia' && <div className="psi-card h-[70vh]"><MentorIAChat modo="mentor" participantId={p.id} /></div>}
+      {tab === 'sinais' && <SignalsPanel userId={p.id} readOnly />}
       {tab === 'mapa' && <MapaTab p={p} />}
       {tab === 'projeto' && <ProjetoTab p={p} />}
       {tab === 'acoes' && <AcoesTab p={p} />}

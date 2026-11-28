@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
+import { SignalsPanel } from '@/features/psi/inteligencia/SignalsPanel';
 import { PsiPageHeader } from '@/features/psi/components/PsiPageHeader';
 import { useMapAnswers, useProjects } from '@/features/psi/projeto/api';
 import { nextAction, projectProgress } from '@/features/psi/projeto/engine';
@@ -20,7 +21,7 @@ import { TEMPLATES } from '@/features/psi/evolucao/content';
 import { IndicatorCard } from '@/features/psi/evolucao/IndicatorCard';
 import { IndicatorForm, RecordForm } from '@/features/psi/evolucao/IndicatorForm';
 
-const TABS = [{ id: 'pessoal', l: 'Eu' }, { id: 'projeto', l: 'Projeto' }, { id: 'indicadores', l: 'Indicadores' }, { id: 'ciclos', l: 'Ciclos' }] as const;
+const TABS = [{ id: 'pessoal', l: 'Eu' }, { id: 'projeto', l: 'Projeto' }, { id: 'indicadores', l: 'Indicadores' }, { id: 'ciclos', l: 'Ciclos' }, { id: 'sinais', l: 'Sinais' }] as const;
 const fmtD = (d: string) => new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
 const count = (xs: (string | null)[]) => Object.entries(xs.reduce<Record<string, number>>((a, x) => (x ? { ...a, [x]: (a[x] ?? 0) + 1 } : a), {})).sort((a, b) => b[1] - a[1]);
 
@@ -107,7 +108,7 @@ export default function MinhaEvolucao() {
           className={cn('shrink-0 rounded-full border px-5 py-2 text-sm font-semibold', tab === t.id ? 'border-primary bg-primary text-primary-foreground' : 'border-border')}>{t.l}</button>)}
       </div>
 
-      {loading ? <p className="text-muted-foreground">Carregando…</p> : tab === 'pessoal' ? (
+      {tab === 'sinais' ? <SignalsPanel userId={user?.id} /> : loading ? <p className="text-muted-foreground">Carregando…</p> : tab === 'pessoal' ? (
         <div className="space-y-8">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Stat icon={Flame} label="Consistência" value={`${personal.cons.porSemana}`} hint="dias ativos por semana (últimas 4 semanas)" />

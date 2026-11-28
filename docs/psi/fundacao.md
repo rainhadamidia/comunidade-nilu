@@ -45,6 +45,7 @@ Futuro, uma tabela por fase:
 5. Diário de Bordo
 6. Minha Evolução
 7. Ambiente do Mentor ✅
+8. IA, Mentor IA e análise preditiva ✅
 Cada fase começa só com autorização.
 
 ## 6. Layout inicial

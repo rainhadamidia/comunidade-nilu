@@ -167,6 +167,69 @@ export type Database = {
         }
         Relationships: []
       }
+      psi_ai_logs: {
+        Row: {
+          created_at: string
+          duracao_ms: number | null
+          id: string
+          modelo: string
+          modo: string
+          request_id: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          duracao_ms?: number | null
+          id?: string
+          modelo: string
+          modo: string
+          request_id?: string | null
+          status: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          duracao_ms?: number | null
+          id?: string
+          modelo?: string
+          modo?: string
+          request_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      psi_ai_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          modo: string
+          participant_id: string | null
+          role: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          modo: string
+          participant_id?: string | null
+          role: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          modo?: string
+          participant_id?: string | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       psi_checkins: {
         Row: {
           created_at: string
@@ -364,6 +427,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      psi_knowledge: {
+        Row: {
+          aprovado: boolean
+          conteudo: string
+          created_at: string
+          id: string
+          tags: string[]
+          tipo: string
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          aprovado?: boolean
+          conteudo: string
+          created_at?: string
+          id?: string
+          tags?: string[]
+          tipo?: string
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          aprovado?: boolean
+          conteudo?: string
+          created_at?: string
+          id?: string
+          tags?: string[]
+          tipo?: string
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       psi_maps: {
         Row: {
@@ -692,6 +788,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      psi_signal_feedback: {
+        Row: {
+          explicacao: string | null
+          reflexao: string | null
+          resposta: string
+          signal_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          explicacao?: string | null
+          reflexao?: string | null
+          resposta: string
+          signal_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          explicacao?: string | null
+          reflexao?: string | null
+          resposta?: string
+          signal_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       psi_tasks: {
         Row: {
