@@ -208,6 +208,42 @@ export type Database = {
           },
         ]
       }
+      psi_maps: {
+        Row: {
+          answers: Json
+          completed_at: string | null
+          created_at: string
+          current_index: number
+          feedback: Json
+          id: string
+          story: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          completed_at?: string | null
+          created_at?: string
+          current_index?: number
+          feedback?: Json
+          id?: string
+          story?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          completed_at?: string | null
+          created_at?: string
+          current_index?: number
+          feedback?: Json
+          id?: string
+          story?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       psi_projects: {
         Row: {
           categoria: string | null

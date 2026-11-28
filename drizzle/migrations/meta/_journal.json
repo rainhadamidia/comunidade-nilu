@@ -50,6 +50,13 @@
       "when": 1795877707175,
       "tag": "0006_restrict_profiles_posts_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795877815755,
+      "tag": "0007_psi_maps",
+      "breakpoints": true
     }
   ]
 }
