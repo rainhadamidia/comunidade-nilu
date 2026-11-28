@@ -208,6 +208,72 @@ export type Database = {
           },
         ]
       }
+      psi_journal_entries: {
+        Row: {
+          action_id: string | null
+          bloqueio: string | null
+          competencia: string | null
+          comportamentos: string[]
+          created_at: string
+          dia: string
+          id: string
+          indicador: string | null
+          meta: string | null
+          modo: string
+          project_id: string | null
+          respostas: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          action_id?: string | null
+          bloqueio?: string | null
+          competencia?: string | null
+          comportamentos?: string[]
+          created_at?: string
+          dia?: string
+          id?: string
+          indicador?: string | null
+          meta?: string | null
+          modo?: string
+          project_id?: string | null
+          respostas?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          action_id?: string | null
+          bloqueio?: string | null
+          competencia?: string | null
+          comportamentos?: string[]
+          created_at?: string
+          dia?: string
+          id?: string
+          indicador?: string | null
+          meta?: string | null
+          modo?: string
+          project_id?: string | null
+          respostas?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "psi_journal_entries_action_id_fkey"
+            columns: ["action_id"]
+            isOneToOne: false
+            referencedRelation: "psi_project_actions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "psi_journal_entries_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "psi_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       psi_maps: {
         Row: {
           answers: Json
@@ -239,6 +305,30 @@ export type Database = {
           feedback?: Json
           id?: string
           story?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      psi_pattern_feedback: {
+        Row: {
+          comentario: string | null
+          pattern_id: string
+          resposta: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          comentario?: string | null
+          pattern_id: string
+          resposta: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comentario?: string | null
+          pattern_id?: string
+          resposta?: string
           updated_at?: string
           user_id?: string
         }

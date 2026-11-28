@@ -71,6 +71,13 @@
       "when": 1795879066184,
       "tag": "0009_psi_actions_stage4",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795879389502,
+      "tag": "0010_psi_journal",
+      "breakpoints": true
     }
   ]
 }
