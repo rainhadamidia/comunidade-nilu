@@ -6,3 +6,4 @@
 - PSI pages render inside `PsiLayout` via a parent `<Route>` with `<Outlet />` — one shell for all areas.
 - PSI dashboard is the `/psi` index route; its sample data lives only in `src/features/psi/dashboard/demoData.ts` so real data can replace it in one place.
 - PSI functional modules are built one phase at a time only after the user authorizes each phase — see docs/psi/fundacao.md.
+- Community screens read other members only through `get_public_profiles()` / `get_feed_posts()`; profiles and posts tables are owner/admin-only — hides emails and anonymous authors.

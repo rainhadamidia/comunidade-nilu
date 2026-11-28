@@ -32,7 +32,7 @@ export default function Community() {
     let cancelled = false;
     (async () => {
       const { data, error } = await supabase
-        .from('profiles')
+        .rpc('get_public_profiles')
         .select('user_id, display_name, avatar_url, points, updated_at')
         .order('points', { ascending: false });
 

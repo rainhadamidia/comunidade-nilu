@@ -41,10 +41,7 @@ export default function Feed() {
 
   const fetchPosts = async () => {
     const { data: postsData, error } = await supabase
-      .from('posts')
-      .select('id, content, is_anonymous, user_id, created_at')
-      .order('created_at', { ascending: false })
-      .limit(100);
+      .rpc('get_feed_posts', { _limit: 100 });
 
     if (error) {
       console.error('Error fetching posts:', error);
@@ -57,8 +54,8 @@ export default function Feed() {
     let profilesMap: Record<string, { display_name: string; avatar_url: string | null }> = {};
     if (userIds.length > 0) {
       const { data: profiles } = await supabase
-        .from('profiles')
-        .select('user_id, display_name, avatar_url')
+        .rpc('get_public_profiles')
+        .select('user_id, display_name, avatar_url, points, updated_at')
         .in('user_id', userIds);
       profilesMap = (profiles || []).reduce((acc, p) => {
         acc[p.user_id] = { display_name: p.display_name, avatar_url: p.avatar_url };
@@ -98,7 +95,11 @@ export default function Feed() {
       )
       .subscribe();
 
+    // Others' posts are not pushed live under private read rules — refresh periodically.
+    const interval = setInterval(fetchPosts, 15000);
+
     return () => {
+      clearInterval(interval);
       supabase.removeChannel(channel);
     };
   }, [user]);

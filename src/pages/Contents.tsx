@@ -77,8 +77,8 @@ export default function Contents() {
     let profilesMap = new Map<string, string>();
     if (userIds.length > 0) {
       const { data: profiles } = await supabase
-        .from('profiles')
-        .select('user_id, display_name')
+        .rpc('get_public_profiles')
+        .select('user_id, display_name, avatar_url, points, updated_at')
         .in('user_id', userIds);
       profilesMap = new Map((profiles ?? []).map((p) => [p.user_id, p.display_name]));
     }

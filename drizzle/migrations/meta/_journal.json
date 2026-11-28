@@ -43,6 +43,13 @@
       "when": 1795877489360,
       "tag": "0005_grants_new_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795877707175,
+      "tag": "0006_restrict_profiles_posts_reads",
+      "breakpoints": true
     }
   ]
 }
