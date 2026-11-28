@@ -44,7 +44,7 @@ Futuro, uma tabela por fase:
 4. Minhas Ações
 5. Diário de Bordo
 6. Minha Evolução
-7. Ambiente do Mentor
+7. Ambiente do Mentor ✅
 Cada fase começa só com autorização.
 
 ## 6. Layout inicial

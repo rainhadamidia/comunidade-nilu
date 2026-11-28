@@ -13,6 +13,10 @@ import MinhasAcoes from "./pages/psi/MinhasAcoes";
 import DiarioBordo from "./pages/psi/DiarioBordo";
 import MinhaEvolucao from "./pages/psi/MinhaEvolucao";
 import NotFound from "./pages/NotFound";
+import { MentorLayout } from "@/features/psi/mentor/MentorLayout";
+import MentorDashboard from "./pages/mentor/MentorDashboard";
+import MentorParticipantes from "./pages/mentor/MentorParticipantes";
+import MentorParticipante from "./pages/mentor/MentorParticipante";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +37,11 @@ const App = () => (
               <Route path="acoes" element={<MinhasAcoes />} />
               <Route path="diario" element={<DiarioBordo />} />
               <Route path="evolucao" element={<MinhaEvolucao />} />
+            </Route>
+            <Route path="/mentor" element={<MentorLayout />}>
+              <Route index element={<MentorDashboard />} />
+              <Route path="participantes" element={<MentorParticipantes />} />
+              <Route path="participantes/:id" element={<MentorParticipante />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

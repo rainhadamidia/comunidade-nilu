@@ -125,6 +125,8 @@ export default function MinhasAcoes() {
                       <span className={cn('shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold', STATUS[t.status].tone)}>{STATUS[t.status].label}</span>
                     </div>
                     {t.descricao && <p className="text-sm text-muted-foreground">{t.descricao}</p>}
+                    {t.orientacao && <p className="text-sm"><span className="text-muted-foreground">Orientação do mentor:</span> {t.orientacao}</p>}
+                    {t.resultado_esperado && <p className="text-sm"><span className="text-muted-foreground">Resultado esperado:</span> {t.resultado_esperado}</p>}
                     <div className="flex flex-wrap gap-1.5 text-[11px]">
                       {t.prazo && <span className={cn('rounded-full bg-muted px-2 py-0.5', late && 'text-destructive font-semibold')}>{late ? 'Atrasada · ' : 'Até '}{fmt(t.prazo)}</span>}
                       <span className="rounded-full bg-muted px-2 py-0.5">Prioridade {t.prioridade === 'media' ? 'média' : t.prioridade}</span>

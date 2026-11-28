@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { LogOut, Users } from 'lucide-react';
+import { useMyRoles } from '../mentor/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { PSI_AREAS } from '../config/navigation';
@@ -8,6 +9,7 @@ import { PsiLogo } from './PsiLogo';
 /** Estrutura do participante: menu lateral no desktop, barra inferior no celular. */
 export function PsiLayout() {
   const { user, logout } = useAuth();
+  const roles = useMyRoles(user?.id);
   const sair = user && (
     <button type="button" onClick={logout} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><LogOut className="h-4 w-4" />Sair</button>
   );
@@ -26,12 +28,12 @@ export function PsiLayout() {
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto space-y-4">{sair}<p className="text-sm text-muted-foreground">Iluminnare · PSI</p></div>
+        <div className="mt-auto space-y-4">{roles.data?.isMentor && <NavLink to="/mentor" className="flex items-center gap-2 text-sm font-semibold text-primary"><Users className="h-4 w-4" />Ambiente do mentor</NavLink>}{sair}<p className="text-sm text-muted-foreground">Iluminnare · PSI</p></div>
       </aside>
 
       <header className="md:hidden flex items-center justify-between px-5 py-4 border-b border-border">
         <PsiLogo />
-        {sair}
+        <div className="flex items-center gap-4">{roles.data?.isMentor && <NavLink to="/mentor" className="text-sm font-semibold text-primary">Mentor</NavLink>}{sair}</div>
       </header>
 
       <main className="flex-1 pb-28 md:pb-0">

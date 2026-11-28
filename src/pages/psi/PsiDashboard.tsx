@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { PsiProgress } from '@/features/psi/components/PsiProgress';
 import { psiDemo as d } from '@/features/psi/dashboard/demoData';
 import { cn } from '@/lib/utils';
+import { MentorConsent } from '@/features/psi/mentor/MentorConsent';
 
 function saudacao() {
   const h = new Date().getHours();
@@ -23,6 +24,8 @@ export default function PsiDashboard() {
         <h1 className="mt-3 text-3xl md:text-5xl font-extrabold">{saudacao()}, <span className="psi-gradient-text">{d.participante.nome}</span></h1>
         <p className="mt-3 text-lg text-muted-foreground">Que bom ter você aqui. Um passo de cada vez, seu projeto está ganhando forma.</p>
       </header>
+
+      <MentorConsent />
 
       {/* Projeto principal */}
       <section className="psi-card">

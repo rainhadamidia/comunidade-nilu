@@ -401,6 +401,117 @@ export type Database = {
         }
         Relationships: []
       }
+      psi_mentor_links: {
+        Row: {
+          compartilha_diario: boolean
+          created_at: string
+          id: string
+          mentor_id: string
+          participant_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          compartilha_diario?: boolean
+          created_at?: string
+          id?: string
+          mentor_id: string
+          participant_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          compartilha_diario?: boolean
+          created_at?: string
+          id?: string
+          mentor_id?: string
+          participant_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      psi_mentor_notes: {
+        Row: {
+          created_at: string
+          id: string
+          mentor_id: string
+          participant_id: string
+          texto: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          mentor_id?: string
+          participant_id: string
+          texto: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mentor_id?: string
+          participant_id?: string
+          texto?: string
+        }
+        Relationships: []
+      }
+      psi_mentor_sessions: {
+        Row: {
+          acoes_combinadas: string | null
+          bloqueios: string | null
+          created_at: string
+          data: string
+          decisoes: string | null
+          id: string
+          insights: string | null
+          intervencoes: string | null
+          mentor_id: string
+          objetivo: string | null
+          participant_id: string
+          prazos: string | null
+          proxima_sessao: string | null
+          situacao: string | null
+          tema: string
+          updated_at: string
+        }
+        Insert: {
+          acoes_combinadas?: string | null
+          bloqueios?: string | null
+          created_at?: string
+          data?: string
+          decisoes?: string | null
+          id?: string
+          insights?: string | null
+          intervencoes?: string | null
+          mentor_id?: string
+          objetivo?: string | null
+          participant_id: string
+          prazos?: string | null
+          proxima_sessao?: string | null
+          situacao?: string | null
+          tema?: string
+          updated_at?: string
+        }
+        Update: {
+          acoes_combinadas?: string | null
+          bloqueios?: string | null
+          created_at?: string
+          data?: string
+          decisoes?: string | null
+          id?: string
+          insights?: string | null
+          intervencoes?: string | null
+          mentor_id?: string
+          objetivo?: string | null
+          participant_id?: string
+          prazos?: string | null
+          proxima_sessao?: string | null
+          situacao?: string | null
+          tema?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       psi_pattern_feedback: {
         Row: {
           comentario: string | null
@@ -441,12 +552,14 @@ export type Database = {
           indicador: string | null
           motivo_nao: string | null
           nome: string
+          orientacao: string | null
           origem: string
           prazo: string | null
           prioridade: Database["public"]["Enums"]["psi_prioridade"]
           project_id: string
           responsavel: string | null
           resultado: string | null
+          resultado_esperado: string | null
           status: string
           status_changed_at: string | null
           updated_at: string
@@ -467,12 +580,14 @@ export type Database = {
           indicador?: string | null
           motivo_nao?: string | null
           nome: string
+          orientacao?: string | null
           origem?: string
           prazo?: string | null
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           project_id: string
           responsavel?: string | null
           resultado?: string | null
+          resultado_esperado?: string | null
           status?: string
           status_changed_at?: string | null
           updated_at?: string
@@ -493,12 +608,14 @@ export type Database = {
           indicador?: string | null
           motivo_nao?: string | null
           nome?: string
+          orientacao?: string | null
           origem?: string
           prazo?: string | null
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           project_id?: string
           responsavel?: string | null
           resultado?: string | null
+          resultado_esperado?: string | null
           status?: string
           status_changed_at?: string | null
           updated_at?: string
@@ -863,9 +980,22 @@ export type Database = {
         }
         Returns: boolean
       }
+      mentor_diary_participant_ids: { Args: never; Returns: string[] }
+      mentor_invite: { Args: { _email: string }; Returns: string }
+      mentor_participant_ids: { Args: never; Returns: string[] }
+      my_mentor_links: {
+        Args: never
+        Returns: {
+          compartilha_diario: boolean
+          created_at: string
+          id: string
+          mentor_name: string
+          status: string
+        }[]
+      }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user"
+      app_role: "admin" | "moderator" | "user" | "mentor"
       content_category: "book" | "movie" | "meditation" | "music" | "community"
       psi_prioridade: "baixa" | "media" | "alta"
       psi_status: "active" | "completed" | "abandoned"
@@ -1000,7 +1130,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "moderator", "user"],
+      app_role: ["admin", "moderator", "user", "mentor"],
       content_category: ["book", "movie", "meditation", "music", "community"],
       psi_prioridade: ["baixa", "media", "alta"],
       psi_status: ["active", "completed", "abandoned"],

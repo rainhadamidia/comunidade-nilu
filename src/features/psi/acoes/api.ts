@@ -8,10 +8,11 @@ export interface Task {
   data_inicio: string | null; prazo: string | null; prioridade: 'alta' | 'media' | 'baixa'; gut_score: number | null;
   competencia: string | null; bloqueio: string | null; indicador: string | null; origem: 'participante' | 'mentor';
   status: ActionStatus; resultado: string | null; comentario: string | null; evidencia: string | null; motivo_nao: string | null; feita: boolean; created_at: string;
+  orientacao?: string | null; resultado_esperado?: string | null;
 }
 export type NewTask = Omit<Task, 'id' | 'origem' | 'feita' | 'motivo_nao' | 'created_at'>;
 
-const COLS = 'id, project_id, nome, descricao, responsavel, data_inicio, prazo, prioridade, gut_score, competencia, bloqueio, indicador, origem, status, resultado, comentario, evidencia, motivo_nao, feita, created_at';
+const COLS = 'id, project_id, nome, descricao, responsavel, data_inicio, prazo, prioridade, gut_score, competencia, bloqueio, indicador, origem, status, resultado, comentario, evidencia, motivo_nao, feita, created_at, orientacao, resultado_esperado';
 
 /** Todas as ações do participante, de todos os projetos — inclui as criadas pelo mentor. */
 export function useAllTasks(userId?: string) {
