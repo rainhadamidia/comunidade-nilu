@@ -57,6 +57,13 @@
       "when": 1795877815755,
       "tag": "0007_psi_maps",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795878215918,
+      "tag": "0008_psi_project_plan",
+      "breakpoints": true
     }
   ]
 }

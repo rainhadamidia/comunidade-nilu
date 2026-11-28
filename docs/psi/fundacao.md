@@ -38,8 +38,9 @@ Futuro, uma tabela por fase:
 ## 5. Plano por fases
 1. Fundação visual e estrutural ✅ (Etapa 1: Dashboard ✅)
 2. Meu Mapa ✅
+3. Meu Projeto ✅
 
-3. Meu Projeto
+
 4. Minhas Ações
 5. Diário de Bordo
 6. Minha Evolução

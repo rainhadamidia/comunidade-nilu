@@ -244,15 +244,77 @@ export type Database = {
         }
         Relationships: []
       }
+      psi_project_actions: {
+        Row: {
+          competencia: string | null
+          created_at: string
+          descricao: string | null
+          feita: boolean
+          gut_score: number | null
+          id: string
+          indicador: string | null
+          nome: string
+          prazo: string | null
+          prioridade: Database["public"]["Enums"]["psi_prioridade"]
+          project_id: string
+          responsavel: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          competencia?: string | null
+          created_at?: string
+          descricao?: string | null
+          feita?: boolean
+          gut_score?: number | null
+          id?: string
+          indicador?: string | null
+          nome: string
+          prazo?: string | null
+          prioridade?: Database["public"]["Enums"]["psi_prioridade"]
+          project_id: string
+          responsavel?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          competencia?: string | null
+          created_at?: string
+          descricao?: string | null
+          feita?: boolean
+          gut_score?: number | null
+          id?: string
+          indicador?: string | null
+          nome?: string
+          prazo?: string | null
+          prioridade?: Database["public"]["Enums"]["psi_prioridade"]
+          project_id?: string
+          responsavel?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "psi_project_actions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "psi_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       psi_projects: {
         Row: {
           categoria: string | null
           created_at: string
+          deadline: string | null
           descricao: string | null
+          details: Json
           id: string
           nome: string
           objetivo: string
           pci_result_id: string | null
+          planning: Json
           prazo_dias: number
           prioridade: Database["public"]["Enums"]["psi_prioridade"]
           status: Database["public"]["Enums"]["psi_status"]
@@ -262,11 +324,14 @@ export type Database = {
         Insert: {
           categoria?: string | null
           created_at?: string
+          deadline?: string | null
           descricao?: string | null
+          details?: Json
           id?: string
           nome: string
           objetivo: string
           pci_result_id?: string | null
+          planning?: Json
           prazo_dias?: number
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           status?: Database["public"]["Enums"]["psi_status"]
@@ -276,11 +341,14 @@ export type Database = {
         Update: {
           categoria?: string | null
           created_at?: string
+          deadline?: string | null
           descricao?: string | null
+          details?: Json
           id?: string
           nome?: string
           objetivo?: string
           pci_result_id?: string | null
+          planning?: Json
           prazo_dias?: number
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           status?: Database["public"]["Enums"]["psi_status"]
