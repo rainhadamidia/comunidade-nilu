@@ -1,72 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
+/* PSI — Projeto de Sucesso Integrado · Iluminnare. Único tema do app. */
 @layer base {
-  :root {
-    --background: 230 25% 8%;
-    --foreground: 210 40% 96%;
-
-    --card: 230 20% 12%;
-    --card-foreground: 210 40% 96%;
-
-    --popover: 230 20% 10%;
-    --popover-foreground: 210 40% 96%;
-
-    --primary: 180 100% 50%;
-    --primary-foreground: 230 25% 8%;
-
-    --secondary: 270 100% 65%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 230 15% 18%;
-    --muted-foreground: 215 20% 55%;
-
-    --accent: 160 100% 45%;
-    --accent-foreground: 230 25% 8%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 230 15% 20%;
-    --input: 230 15% 18%;
-    --ring: 180 100% 50%;
-
-    --radius: 0.75rem;
-
-    /* Custom neon colors */
-    --neon-cyan: 180 100% 50%;
-    --neon-magenta: 300 100% 60%;
-    --neon-green: 160 100% 50%;
-    --neon-purple: 270 100% 65%;
-    --neon-orange: 25 100% 55%;
-
-    /* Gradients */
-    --gradient-neon: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(230 20% 14%) 0%, hsl(230 20% 10%) 100%);
-    --gradient-glow: radial-gradient(circle at center, hsl(var(--primary) / 0.3) 0%, transparent 70%);
-
-    /* Shadows */
-    --shadow-neon: 0 0 20px hsl(var(--primary) / 0.4), 0 0 40px hsl(var(--primary) / 0.2);
-    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
-    --shadow-glow-sm: 0 0 10px hsl(var(--primary) / 0.3);
-
-    --sidebar-background: 230 20% 10%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 180 100% 50%;
-    --sidebar-primary-foreground: 230 25% 8%;
-    --sidebar-accent: 230 15% 18%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 230 15% 20%;
-    --sidebar-ring: 180 100% 50%;
-  }
-}
-
-@layer base {
-  /* PSI — Projeto de Sucesso Integrado: tema escopado, não afeta o app Iluminnados */
-  .theme-psi {
+  :root, .theme-psi {
     --background: 0 0% 7%;
     --foreground: 0 0% 100%;
     --card: 0 0% 10%;
@@ -81,6 +21,8 @@
     --muted-foreground: 0 0% 68%;
     --accent: 30 89% 55%;
     --accent-foreground: 0 0% 7%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
     --border: 0 0% 18%;
     --input: 0 0% 18%;
     --ring: 43 67% 51%;
@@ -90,31 +32,29 @@
     --psi-orange: 30 89% 55%;
     --gradient-psi: linear-gradient(135deg, hsl(var(--psi-gold)) 0%, hsl(var(--psi-yellow)) 50%, hsl(var(--psi-orange)) 100%);
     --shadow-psi: 0 12px 32px -16px hsl(var(--psi-gold) / 0.35);
-    font-family: 'Manrope', 'Inter', sans-serif;
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 43 67% 51%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 43 67% 51%;
   }
-  .theme-psi h1, .theme-psi h2, .theme-psi h3 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
 
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Manrope', 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-  }
+  h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
 }
 
 @layer components {
-  .psi-card {
-    @apply rounded-2xl border border-border bg-card p-6 transition-all duration-300;
-  }
-  .psi-card-interactive {
-    @apply hover:-translate-y-0.5 hover:border-primary/40;
-  }
+  .psi-card { @apply rounded-2xl border border-border bg-card p-6 transition-all duration-300; }
+  .psi-card-interactive { @apply hover:-translate-y-0.5 hover:border-primary/40; }
   .psi-gradient-text {
     background: var(--gradient-psi);
     -webkit-background-clip: text;
@@ -122,121 +62,4 @@
     color: transparent;
   }
   .psi-gradient-bg { background: var(--gradient-psi); }
-
-  .neon-text {
-    @apply text-primary;
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.8), 0 0 20px hsl(var(--primary) / 0.5);
-  }
-
-  .neon-text-accent {
-    @apply text-accent;
-    text-shadow: 0 0 10px hsl(var(--accent) / 0.8), 0 0 20px hsl(var(--accent) / 0.5);
-  }
-
-  .neon-text-secondary {
-    @apply text-secondary;
-    text-shadow: 0 0 10px hsl(var(--secondary) / 0.8), 0 0 20px hsl(var(--secondary) / 0.5);
-  }
-
-  .glass-card {
-    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl;
-    box-shadow: var(--shadow-card);
-  }
-
-  .neon-border {
-    @apply border border-primary/50;
-    box-shadow: var(--shadow-glow-sm), inset 0 0 20px hsl(var(--primary) / 0.05);
-  }
-
-  .neon-glow {
-    box-shadow: var(--shadow-neon);
-  }
-
-  .gradient-bg {
-    background: var(--gradient-card);
-  }
-
-  .progress-glow {
-    @apply bg-primary;
-    box-shadow: 0 0 15px hsl(var(--primary) / 0.6);
-  }
-
-  .challenge-locked {
-    @apply opacity-50 grayscale;
-  }
-
-  .challenge-active {
-    @apply border-primary/70;
-    box-shadow: var(--shadow-glow-sm);
-  }
-
-  .challenge-completed {
-    @apply border-accent/70;
-    box-shadow: 0 0 15px hsl(var(--accent) / 0.4);
-  }
-
-  .avatar-ring {
-    @apply ring-2 ring-primary/50 ring-offset-2 ring-offset-background;
-  }
-
-  .nav-item {
-    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200;
-    @apply text-muted-foreground hover:text-foreground hover:bg-muted/50;
-  }
-
-  .nav-item-active {
-    @apply text-primary bg-primary/10 border-l-2 border-primary;
-  }
-}
-
-@layer utilities {
-  .animate-pulse-neon {
-    animation: pulse-neon 2s ease-in-out infinite;
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  @keyframes pulse-neon {
-    0%, 100% {
-      box-shadow: 0 0 5px hsl(var(--primary) / 0.4), 0 0 10px hsl(var(--primary) / 0.2);
-    }
-    50% {
-      box-shadow: 0 0 15px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4);
-    }
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
-
-  @keyframes glow {
-    from {
-      box-shadow: 0 0 10px hsl(var(--primary) / 0.4);
-    }
-    to {
-      box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.3);
-    }
-  }
-
-  @keyframes slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.3s ease-out;
-  }
 }

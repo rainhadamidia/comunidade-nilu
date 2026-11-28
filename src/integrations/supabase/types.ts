@@ -856,44 +856,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      award_points: {
-        Args: { _amount: number; _user_id: string }
-        Returns: number
-      }
-      complete_user_challenge: {
-        Args: { _challenge_id: string }
-        Returns: Json
-      }
-      get_feed_posts: {
-        Args: { _limit?: number }
-        Returns: {
-          content: string
-          created_at: string
-          id: string
-          is_anonymous: boolean
-          user_id: string
-        }[]
-      }
-      get_public_profiles: {
-        Args: never
-        Returns: {
-          avatar_url: string
-          display_name: string
-          points: number
-          updated_at: string
-          user_id: string
-        }[]
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
-      }
-      initialize_user_progress: {
-        Args: { _user_id: string }
-        Returns: undefined
       }
     }
     Enums: {

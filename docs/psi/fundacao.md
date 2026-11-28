@@ -2,7 +2,7 @@
 
 ## 1. Arquitetura sugerida
 - App React (SPA) + Lovable Cloud (banco PostgreSQL com regras de acesso por linha, autenticação, armazenamento e funções no servidor).
-- O PSI vive em `/psi/*`, ao lado do app Iluminnados existente, reaproveitando login e banco.
+- O PSI é o único produto do projeto (o app Iluminnados antigo foi removido no reset). `/` abre o painel do PSI.
 - Organização por módulos (`src/features/psi/<modulo>`): cada área tem seus componentes, consultas e regras isoladas.
 - Regras de negócio sensíveis (pontuação, permissões, progresso) ficam no banco/funções, nunca só na tela.
 - Leitura e escrita de dados via TanStack Query (cache, carregamento e erros padronizados).
@@ -61,7 +61,6 @@ Planejados: `PsiField` (campo com orientação + exemplo de preenchimento), `Psi
 React, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query, React Router, Lovable Cloud, Vitest.
 
 ## 10. Riscos técnicos
-- Convivência com o app Iluminnados (tema escopado e rotas separadas mitigam).
 - Tabela `psi_projects` já existente pode não servir ao novo modelo — revisar antes da Fase 3.
 - Privacidade do diário e dos dados comportamentais (LGPD): acesso do mentor precisa de consentimento explícito.
 - Permissões de mentor devem ficar no banco (`user_roles`), nunca na tela.
