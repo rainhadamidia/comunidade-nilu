@@ -5,5 +5,6 @@
 - PSI participant navigation has a single source: `src/features/psi/config/navigation.ts` — sidebar, bottom bar and pages read from it, so areas are never duplicated.
 - PSI pages render inside `PsiLayout` via a parent `<Route>` with `<Outlet />` — one shell for all areas.
 - PSI dashboard is the `/psi` index route; its sample data lives only in `src/features/psi/dashboard/demoData.ts` so real data can replace it in one place.
+- Meu Mapa: questions/help text in `src/features/psi/mapa/content.ts`, scoring/SWOT/GUT in `engine.ts` (tested); one `psi_maps` row per user, autosaved — keeps content editable without touching logic.
 - PSI functional modules are built one phase at a time only after the user authorizes each phase — see docs/psi/fundacao.md.
 - Community screens read other members only through `get_public_profiles()` / `get_feed_posts()`; profiles and posts tables are owner/admin-only — hides emails and anonymous authors.

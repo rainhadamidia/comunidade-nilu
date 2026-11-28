@@ -36,8 +36,9 @@ Futuro, uma tabela por fase:
 - Evolução calculada a partir das tabelas acima (sem tabela própria no início).
 
 ## 5. Plano por fases
-1. Fundação visual e estrutural ✅
-2. Meu Mapa
+1. Fundação visual e estrutural ✅ (Etapa 1: Dashboard ✅)
+2. Meu Mapa ✅
+
 3. Meu Projeto
 4. Minhas Ações
 5. Diário de Bordo

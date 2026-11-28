@@ -88,7 +88,7 @@ export function computeMap(answers: Answers): MapResult {
   const hipoteses: Hypothesis[] = [];
   if (forca) hipoteses.push({ id: 'forca', titulo: 'Principal força', texto: `Parece que ${forca.label.toLowerCase()} é um dos seus pontos mais fortes hoje.` });
   if (atencao) hipoteses.push({ id: 'atencao', titulo: 'Ponto de atenção', texto: `Suas respostas sugerem que ${atencao.label.toLowerCase()} pode estar pesando nos seus resultados.` });
-  if (prioridade) hipoteses.push({ id: 'prioridade', titulo: 'Prioridade', texto: `Talvez trabalhar ${prioridade.label.toLowerCase()} agora traga o maior impacto para você.` });
+  if (prioridade) hipoteses.push({ id: 'prioridade', titulo: 'Prioridade', texto: `Talvez cuidar de “${prioridade.label}” agora traga o maior impacto para você.` });
   pontosCegos.forEach((t, i) => hipoteses.push({ id: `cego-${i}`, titulo: 'Possível ponto cego', texto: t }));
 
   return {
