@@ -8,7 +8,7 @@ import { findPsiArea } from '@/features/psi/config/navigation';
 export default function PsiArea() {
   const { area } = useParams();
   const current = findPsiArea(area);
-  if (!current) return <Navigate to="/psi/mapa" replace />;
+  if (!current) return <Navigate to="/psi" replace />;
 
   return (
     <>
@@ -23,7 +23,7 @@ export default function PsiArea() {
           <div>
             <Sparkles className="mb-4 h-8 w-8 text-psi-orange" />
             <h2 className="text-xl font-bold">Em preparação</h2>
-            <p className="mt-2 text-base text-muted-foreground">Esta área está sendo construída com cuidado e chega em breve.</p>
+            <p className="mt-2 text-base text-muted-foreground">Esta área será implementada nas próximas etapas do PSI.</p>
           </div>
           <div className="mt-6"><PsiProgress value={0} label="Sua jornada" /></div>
         </section>

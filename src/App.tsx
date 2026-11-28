@@ -24,6 +24,7 @@ import Admin from "./pages/Admin";
 import Feed from "./pages/Feed";
 import Ranking from "./pages/Ranking";
 import { PsiLayout } from "@/features/psi/components/PsiLayout";
+import PsiDashboard from "./pages/psi/PsiDashboard";
 import PsiArea from "./pages/psi/PsiArea";
 import NotFound from "./pages/NotFound";
 
@@ -57,7 +58,7 @@ const App = () => (
             <Route path="/profile" element={<Profile />} />
             <Route path="/admin" element={<Admin />} />
                         <Route path="/psi" element={<PsiLayout />}>
-              <Route index element={<Navigate to="/psi/mapa" replace />} />
+              <Route index element={<PsiDashboard />} />
               <Route path=":area" element={<PsiArea />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

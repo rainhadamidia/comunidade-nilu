@@ -4,4 +4,5 @@
 - PSI visual identity is the scoped `.theme-psi` class in src/index.css (black/white/gold/yellow/orange tokens); PSI components use semantic tokens only — avoids leaking the new palette into legacy screens.
 - PSI participant navigation has a single source: `src/features/psi/config/navigation.ts` — sidebar, bottom bar and pages read from it, so areas are never duplicated.
 - PSI pages render inside `PsiLayout` via a parent `<Route>` with `<Outlet />` — one shell for all areas.
+- PSI dashboard is the `/psi` index route; its sample data lives only in `src/features/psi/dashboard/demoData.ts` so real data can replace it in one place.
 - PSI functional modules are built one phase at a time only after the user authorizes each phase — see docs/psi/fundacao.md.
