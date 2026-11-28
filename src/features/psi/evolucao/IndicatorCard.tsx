@@ -52,7 +52,7 @@ export function IndicatorCard({ ind, records, projectName, onRecord, onRemove }:
               <LineChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                 <CartesianGrid stroke="hsl(var(--border))" vertical={false} />
                 <XAxis dataKey="data" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
-                <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} domain={[0, 'auto']} />
+                <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} domain={[0, Math.ceil(max * 1.1)]} tickFormatter={(v: number) => v.toLocaleString('pt-BR', { notation: 'compact' })} />
                 <Tooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} formatter={(v: number) => fmtNum(v, ind.unidade)} />
                 <ReferenceLine y={ind.meta} stroke="hsl(var(--primary))" strokeDasharray="4 4" />
                 <Line type="monotone" dataKey="valor" stroke="hsl(var(--primary))" strokeWidth={2.5} dot={{ r: 3 }} />
