@@ -5,7 +5,7 @@ import { PHASES, type PhaseId } from './content';
 export type Details = Record<string, string>;
 export interface Milestone { id: string; titulo: string; data: string; fase: PhaseId; feito: boolean }
 export interface Indicator { id: string; nome: string; atual: number; meta: number }
-export interface Planning { pest?: Record<string, string>; marcos?: Milestone[]; indicadores?: Indicator[]; resultados?: string }
+export interface Planning { pest?: Record<string, string>; marcos?: Milestone[]; indicadores?: Indicator[]; resultados?: string; aprendizados?: { data: string; texto: string }[] }
 
 const hasNumber = (s = '') => /\d/.test(s);
 const words = (s = '') => s.trim().split(/\s+/).filter(Boolean).length;

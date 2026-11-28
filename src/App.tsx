@@ -28,6 +28,7 @@ import PsiDashboard from "./pages/psi/PsiDashboard";
 import MeuMapa from "./pages/psi/MeuMapa";
 import MeuProjetoPsi from "./pages/psi/MeuProjetoPsi";
 import PsiArea from "./pages/psi/PsiArea";
+import MinhasAcoes from "./pages/psi/MinhasAcoes";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -63,6 +64,7 @@ const App = () => (
               <Route index element={<PsiDashboard />} />
               <Route path="mapa" element={<MeuMapa />} />
               <Route path="projeto" element={<MeuProjetoPsi />} />
+              <Route path="acoes" element={<MinhasAcoes />} />
               <Route path=":area" element={<PsiArea />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

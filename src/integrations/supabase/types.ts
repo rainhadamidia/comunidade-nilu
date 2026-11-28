@@ -246,50 +246,80 @@ export type Database = {
       }
       psi_project_actions: {
         Row: {
+          bloqueio: string | null
+          comentario: string | null
           competencia: string | null
           created_at: string
+          created_by: string | null
+          data_inicio: string | null
           descricao: string | null
+          evidencia: string | null
           feita: boolean
           gut_score: number | null
           id: string
           indicador: string | null
+          motivo_nao: string | null
           nome: string
+          origem: string
           prazo: string | null
           prioridade: Database["public"]["Enums"]["psi_prioridade"]
           project_id: string
           responsavel: string | null
+          resultado: string | null
+          status: string
+          status_changed_at: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          bloqueio?: string | null
+          comentario?: string | null
           competencia?: string | null
           created_at?: string
+          created_by?: string | null
+          data_inicio?: string | null
           descricao?: string | null
+          evidencia?: string | null
           feita?: boolean
           gut_score?: number | null
           id?: string
           indicador?: string | null
+          motivo_nao?: string | null
           nome: string
+          origem?: string
           prazo?: string | null
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           project_id: string
           responsavel?: string | null
+          resultado?: string | null
+          status?: string
+          status_changed_at?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          bloqueio?: string | null
+          comentario?: string | null
           competencia?: string | null
           created_at?: string
+          created_by?: string | null
+          data_inicio?: string | null
           descricao?: string | null
+          evidencia?: string | null
           feita?: boolean
           gut_score?: number | null
           id?: string
           indicador?: string | null
+          motivo_nao?: string | null
           nome?: string
+          origem?: string
           prazo?: string | null
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           project_id?: string
           responsavel?: string | null
+          resultado?: string | null
+          status?: string
+          status_changed_at?: string | null
           updated_at?: string
           user_id?: string
         }

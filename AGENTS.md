@@ -9,3 +9,4 @@
 - Meu Projeto (`/psi/projeto`): wizard answers in `psi_projects.details`, milestones/indicators/PEST in `planning` (jsonb, autosaved), actions in `psi_project_actions`; rules in `projeto/engine.ts` (tested). Methodologies are expressed as plain questions, never by name in the UI.
 - PSI functional modules are built one phase at a time only after the user authorizes each phase — see docs/psi/fundacao.md.
 - Community screens read other members only through `get_public_profiles()` / `get_feed_posts()`; profiles and posts tables are owner/admin-only — hides emails and anonymous authors.
+- Minhas Ações (`/psi/acoes`): tasks are rows of `psi_project_actions` (status/origem/resultado columns); a DB trigger keeps `feita` in sync with `status` and sets `origem` ('mentor' when created by someone else, e.g. an admin). View/PDCA rules in `acoes/engine.ts` (tested); learnings in `psi_projects.planning.aprendizados` — one action table shared by Meu Projeto and Minhas Ações.
