@@ -62,4 +62,150 @@
     color: transparent;
   }
   .psi-gradient-bg { background: var(--gradient-psi); }
+
+  .auth-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 24% 38%, hsl(var(--primary) / 0.09), transparent 34%),
+      radial-gradient(circle at 82% 78%, hsl(var(--psi-orange) / 0.045), transparent 30%);
+  }
+
+  .auth-visual {
+    height: clamp(19rem, 37vw, 31rem);
+    min-height: 19rem;
+    perspective: 900px;
+  }
+
+  .auth-light {
+    position: absolute;
+    left: 48%;
+    top: 4%;
+    width: 48%;
+    height: 76%;
+    transform: rotate(18deg);
+    transform-origin: top;
+    background: linear-gradient(180deg, hsl(var(--psi-yellow) / 0.14), transparent 78%);
+    filter: blur(24px);
+    animation: auth-light-in 1.8s ease-out both;
+  }
+
+  .auth-outcomes {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 35%;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem 0.65rem;
+  }
+
+  .auth-outcomes span {
+    color: hsl(var(--psi-yellow));
+    font-size: clamp(0.48rem, 0.75vw, 0.64rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+    opacity: 0;
+    animation: auth-outcome-in 0.7s ease-out forwards;
+    animation-delay: calc(1.35s + var(--outcome) * 110ms);
+  }
+
+  .auth-stair-step {
+    --step-color: hsl(var(--primary));
+    position: absolute;
+    left: calc(var(--step) * 4.25%);
+    bottom: calc(var(--step) * 6.45%);
+    width: 54%;
+    height: clamp(1.7rem, 3vw, 2.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: clamp(0.55rem, 1.3vw, 1rem);
+    border: 1px solid hsl(var(--psi-yellow) / 0.52);
+    border-radius: 2px;
+    background: linear-gradient(100deg, hsl(var(--primary) / 0.25) 0%, hsl(var(--primary) / 0.82) 55%, hsl(var(--psi-yellow)) 100%);
+    box-shadow:
+      0 10px 24px -12px hsl(var(--primary) / 0.55),
+      inset 0 1px 0 hsl(var(--psi-yellow) / 0.55);
+    opacity: 0;
+    transform: translateY(20px) scaleX(0.82);
+    transform-origin: left bottom;
+    animation: auth-step-build 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.15s + var(--step) * 90ms);
+  }
+
+  .auth-stair-step::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    right: -5px;
+    top: -5px;
+    height: 5px;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, hsl(var(--primary) / 0.45), hsl(var(--psi-yellow)));
+    transform: skewX(-42deg);
+    transform-origin: bottom;
+  }
+
+  .auth-stair-step::after {
+    content: '';
+    position: absolute;
+    right: -7px;
+    top: -2px;
+    bottom: -3px;
+    width: 7px;
+    border-radius: 0 2px 2px 0;
+    background: hsl(var(--primary) / 0.58);
+    transform: skewY(-42deg);
+  }
+
+  .auth-stair-step span {
+    position: relative;
+    z-index: 2;
+    color: hsl(var(--primary-foreground));
+    font-size: clamp(0.46rem, 0.72vw, 0.64rem);
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+  }
+
+  .auth-horizon {
+    position: absolute;
+    left: 0;
+    right: 4%;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
+    box-shadow: 0 0 22px hsl(var(--primary) / 0.22);
+  }
+}
+
+@keyframes auth-step-build {
+  to { opacity: 1; transform: translateY(0) scaleX(1); }
+}
+
+@keyframes auth-outcome-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-light-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1023px) {
+  .auth-visual { height: clamp(18rem, 61vw, 25rem); }
+  .auth-stair-step { width: 53%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-stair-step, .auth-outcomes span, .auth-light {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+  }
 }

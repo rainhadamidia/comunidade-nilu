@@ -167,6 +167,50 @@ export type Database = {
         }
         Relationships: []
       }
+      psi_account_details: {
+        Row: {
+          company_name: string
+          created_at: string
+          first_name: string
+          last_name: string
+          phone_whatsapp: string
+          segment: string
+          updated_at: string
+          user_id: string
+          username: string
+        }
+        Insert: {
+          company_name: string
+          created_at?: string
+          first_name: string
+          last_name: string
+          phone_whatsapp: string
+          segment: string
+          updated_at?: string
+          user_id: string
+          username: string
+        }
+        Update: {
+          company_name?: string
+          created_at?: string
+          first_name?: string
+          last_name?: string
+          phone_whatsapp?: string
+          segment?: string
+          updated_at?: string
+          user_id?: string
+          username?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "psi_account_details_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       psi_ai_logs: {
         Row: {
           created_at: string

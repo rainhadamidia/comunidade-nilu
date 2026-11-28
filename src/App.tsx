@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import Auth from "./pages/Auth";
+import ResetPassword from "./pages/ResetPassword";
 import { PsiLayout } from "@/features/psi/components/PsiLayout";
 import PsiDashboard from "./pages/psi/PsiDashboard";
 import MeuMapa from "./pages/psi/MeuMapa";
@@ -30,6 +31,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Navigate to="/psi" replace />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/psi" element={<PsiLayout />}>
               <Route index element={<PsiDashboard />} />
               <Route path="mapa" element={<MeuMapa />} />

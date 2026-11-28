@@ -120,6 +120,13 @@
       "when": 1795881472131,
       "tag": "0016_psi_ai_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795891997184,
+      "tag": "0017_add_accelerator_signup_details",
+      "breakpoints": true
     }
   ]
 }
