@@ -16,7 +16,7 @@ export function PsiLayout() {
   );
   return (
     <div className="theme-psi min-h-screen bg-background text-foreground md:flex">
-      <aside className="hidden md:flex w-72 shrink-0 flex-col border-r border-border px-5 py-8 sticky top-0 h-screen">
+      <aside className="hidden md:flex md:w-60 lg:w-72 shrink-0 flex-col border-r border-border px-5 py-8 sticky top-0 h-screen">
         <PsiLogo />
         <nav aria-label="Navegação principal" className="mt-12 flex flex-col gap-1.5">
           {PSI_AREAS.map((a) => (
@@ -37,7 +37,7 @@ export function PsiLayout() {
         <div className="flex items-center gap-4">{roles.data?.isMentor && <NavLink to="/mentor" className="text-sm font-semibold text-primary">Mentor</NavLink>}{sair}</div>
       </header>
 
-      <main className="flex-1 pb-28 md:pb-0">
+      <main className="min-w-0 flex-1 pb-28 md:pb-0">
         <div className="mx-auto max-w-4xl px-5 py-8 md:px-10 md:py-14 animate-fade-in"><Outlet /></div>
       </main>
 
@@ -46,10 +46,10 @@ export function PsiLayout() {
         {PSI_AREAS.map((a) => (
           <NavLink key={a.slug} to={`/psi/${a.slug}`}
             className={({ isActive }) => cn(
-              'flex flex-col items-center gap-1 py-3 text-[11px] font-semibold leading-tight text-center transition-colors',
+              'flex flex-col items-center gap-1 py-3 text-xs font-semibold leading-tight text-center transition-colors',
               isActive ? 'text-primary' : 'text-muted-foreground')}>
             <a.icon className="h-6 w-6" />
-            {a.label.replace(/^(Meu|Minha|Minhas) /, '')}
+            {a.label.replace(/^(Meu|Minha|Minhas) /, '').replace(' de Bordo', '')}
           </NavLink>
         ))}
       </nav>

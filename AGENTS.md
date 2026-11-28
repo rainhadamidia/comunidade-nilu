@@ -4,7 +4,7 @@
 - PSI tokens (black/white/gold/yellow/orange) are the root theme in src/index.css (`.theme-psi` kept as alias for dialogs); components use semantic tokens only.
 - PSI participant navigation has a single source: `src/features/psi/config/navigation.ts` — sidebar, bottom bar and pages read from it, so areas are never duplicated.
 - PSI pages render inside `PsiLayout` via a parent `<Route>` with `<Outlet />` — one shell for all areas.
-- PSI dashboard is the `/psi` index route; its sample data lives only in `src/features/psi/dashboard/demoData.ts` so real data can replace it in one place.
+- PSI dashboard is the `/psi` index route and shows only real data; what it shows (next step, progress, streak, achievements) is computed in `dashboard/summary.ts` (tested) so pages stay thin.
 - Meu Mapa: questions/help text in `src/features/psi/mapa/content.ts`, scoring/SWOT/GUT in `engine.ts` (tested); one `psi_maps` row per user, autosaved — keeps content editable without touching logic.
 - Meu Projeto (`/psi/projeto`): wizard answers in `psi_projects.details`, milestones/indicators/PEST in `planning` (jsonb, autosaved), actions in `psi_project_actions`; rules in `projeto/engine.ts` (tested). Methodologies are expressed as plain questions, never by name in the UI.
 - PSI functional modules are built one phase at a time only after the user authorizes each phase — see docs/psi/fundacao.md.
