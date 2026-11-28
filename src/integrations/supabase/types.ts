@@ -208,6 +208,97 @@ export type Database = {
           },
         ]
       }
+      psi_indicator_records: {
+        Row: {
+          created_at: string
+          data: string
+          id: string
+          indicator_id: string
+          nota: string | null
+          user_id: string
+          valor: number
+        }
+        Insert: {
+          created_at?: string
+          data?: string
+          id?: string
+          indicator_id: string
+          nota?: string | null
+          user_id: string
+          valor: number
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          id?: string
+          indicator_id?: string
+          nota?: string | null
+          user_id?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "psi_indicator_records_indicator_id_fkey"
+            columns: ["indicator_id"]
+            isOneToOne: false
+            referencedRelation: "psi_indicators"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      psi_indicators: {
+        Row: {
+          created_at: string
+          descricao: string | null
+          frequencia: string
+          id: string
+          mede: string | null
+          meta: number
+          nome: string
+          project_id: string | null
+          unidade: string
+          updated_at: string
+          user_id: string
+          valor_inicial: number
+        }
+        Insert: {
+          created_at?: string
+          descricao?: string | null
+          frequencia?: string
+          id?: string
+          mede?: string | null
+          meta: number
+          nome: string
+          project_id?: string | null
+          unidade?: string
+          updated_at?: string
+          user_id: string
+          valor_inicial?: number
+        }
+        Update: {
+          created_at?: string
+          descricao?: string | null
+          frequencia?: string
+          id?: string
+          mede?: string | null
+          meta?: number
+          nome?: string
+          project_id?: string | null
+          unidade?: string
+          updated_at?: string
+          user_id?: string
+          valor_inicial?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "psi_indicators_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "psi_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       psi_journal_entries: {
         Row: {
           action_id: string | null

@@ -78,6 +78,13 @@
       "when": 1795879389502,
       "tag": "0010_psi_journal",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795879621890,
+      "tag": "0011_psi_indicators",
+      "breakpoints": true
     }
   ]
 }
