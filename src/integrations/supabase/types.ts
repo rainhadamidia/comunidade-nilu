@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -43,63 +43,6 @@ export type Database = {
           id?: string
           title?: string
           updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      pci_results: {
-        Row: {
-          created_at: string
-          dominante: string
-          id: string
-          respostas: Json
-          scores: Json
-          secundario: string
-          terciario: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          dominante: string
-          id?: string
-          respostas: Json
-          scores: Json
-          secundario: string
-          terciario: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          dominante?: string
-          id?: string
-          respostas?: Json
-          scores?: Json
-          secundario?: string
-          terciario?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      personality_notes: {
-        Row: {
-          created_at: string
-          id: string
-          personality_id: string
-          relato: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          personality_id: string
-          relato: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          personality_id?: string
-          relato?: string
           user_id?: string
         }
         Relationships: []
@@ -138,7 +81,6 @@ export type Database = {
           display_name: string
           email: string
           id: string
-          plan: Database["public"]["Enums"]["user_plan"]
           points: number
           updated_at: string
           user_id: string
@@ -149,7 +91,6 @@ export type Database = {
           display_name: string
           email: string
           id?: string
-          plan?: Database["public"]["Enums"]["user_plan"]
           points?: number
           updated_at?: string
           user_id: string
@@ -160,163 +101,9 @@ export type Database = {
           display_name?: string
           email?: string
           id?: string
-          plan?: Database["public"]["Enums"]["user_plan"]
           points?: number
           updated_at?: string
           user_id?: string
-        }
-        Relationships: []
-      }
-      psi_checkins: {
-        Row: {
-          created_at: string
-          dificuldades: string | null
-          executou: string
-          id: string
-          produtividade: number | null
-          task_id: string
-          tempo_usado_min: number | null
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          dificuldades?: string | null
-          executou: string
-          id?: string
-          produtividade?: number | null
-          task_id: string
-          tempo_usado_min?: number | null
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          dificuldades?: string | null
-          executou?: string
-          id?: string
-          produtividade?: number | null
-          task_id?: string
-          tempo_usado_min?: number | null
-          user_id?: string
-        }
-        Relationships: []
-      }
-      psi_projects: {
-        Row: {
-          categoria: string | null
-          created_at: string
-          descricao: string | null
-          id: string
-          nome: string
-          objetivo: string
-          pci_result_id: string | null
-          prazo_dias: number
-          prioridade: Database["public"]["Enums"]["psi_prioridade"]
-          status: Database["public"]["Enums"]["psi_status"]
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          categoria?: string | null
-          created_at?: string
-          descricao?: string | null
-          id?: string
-          nome: string
-          objetivo: string
-          pci_result_id?: string | null
-          prazo_dias?: number
-          prioridade?: Database["public"]["Enums"]["psi_prioridade"]
-          status?: Database["public"]["Enums"]["psi_status"]
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          categoria?: string | null
-          created_at?: string
-          descricao?: string | null
-          id?: string
-          nome?: string
-          objetivo?: string
-          pci_result_id?: string | null
-          prazo_dias?: number
-          prioridade?: Database["public"]["Enums"]["psi_prioridade"]
-          status?: Database["public"]["Enums"]["psi_status"]
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      psi_tasks: {
-        Row: {
-          completed_at: string | null
-          created_at: string
-          descricao: string
-          dificuldade: Database["public"]["Enums"]["psi_task_dificuldade"]
-          id: string
-          objetivo: string | null
-          ordem: number
-          status: Database["public"]["Enums"]["psi_task_status"]
-          tempo_estimado_min: number
-          titulo: string
-          week_id: string
-        }
-        Insert: {
-          completed_at?: string | null
-          created_at?: string
-          descricao: string
-          dificuldade?: Database["public"]["Enums"]["psi_task_dificuldade"]
-          id?: string
-          objetivo?: string | null
-          ordem: number
-          status?: Database["public"]["Enums"]["psi_task_status"]
-          tempo_estimado_min?: number
-          titulo: string
-          week_id: string
-        }
-        Update: {
-          completed_at?: string | null
-          created_at?: string
-          descricao?: string
-          dificuldade?: Database["public"]["Enums"]["psi_task_dificuldade"]
-          id?: string
-          objetivo?: string | null
-          ordem?: number
-          status?: Database["public"]["Enums"]["psi_task_status"]
-          tempo_estimado_min?: number
-          titulo?: string
-          week_id?: string
-        }
-        Relationships: []
-      }
-      psi_weeks: {
-        Row: {
-          completed_at: string | null
-          created_at: string
-          id: string
-          numero: number
-          project_id: string
-          status: Database["public"]["Enums"]["psi_week_status"]
-          titulo: string
-          unlocked_at: string | null
-        }
-        Insert: {
-          completed_at?: string | null
-          created_at?: string
-          id?: string
-          numero: number
-          project_id: string
-          status?: Database["public"]["Enums"]["psi_week_status"]
-          titulo: string
-          unlocked_at?: string | null
-        }
-        Update: {
-          completed_at?: string | null
-          created_at?: string
-          id?: string
-          numero?: number
-          project_id?: string
-          status?: Database["public"]["Enums"]["psi_week_status"]
-          titulo?: string
-          unlocked_at?: string | null
         }
         Relationships: []
       }
@@ -509,10 +296,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      award_points: {
-        Args: { _amount: number; _user_id: string }
-        Returns: number
-      }
       complete_user_challenge: {
         Args: { _challenge_id: string }
         Returns: Json
@@ -532,12 +315,6 @@ export type Database = {
     Enums: {
       app_role: "admin" | "moderator" | "user"
       content_category: "book" | "movie" | "meditation" | "music" | "community"
-      psi_prioridade: "baixa" | "media" | "alta"
-      psi_status: "active" | "completed" | "abandoned"
-      psi_task_dificuldade: "facil" | "media" | "dificil"
-      psi_task_status: "pending" | "in_progress" | "paused" | "completed"
-      psi_week_status: "locked" | "active" | "completed"
-      user_plan: "free" | "premium"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -553,12 +330,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -582,11 +359,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -607,11 +384,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -632,11 +409,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -649,11 +426,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -667,12 +444,6 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "moderator", "user"],
       content_category: ["book", "movie", "meditation", "music", "community"],
-      psi_prioridade: ["baixa", "media", "alta"],
-      psi_status: ["active", "completed", "abandoned"],
-      psi_task_dificuldade: ["facil", "media", "dificil"],
-      psi_task_status: ["pending", "in_progress", "paused", "completed"],
-      psi_week_status: ["locked", "active", "completed"],
-      user_plan: ["free", "premium"],
     },
   },
 } as const
