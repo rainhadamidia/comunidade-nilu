@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -65,6 +65,35 @@
 }
 
 @layer base {
+  /* PSI — Projeto de Sucesso Integrado: tema escopado, não afeta o app Iluminnados */
+  .theme-psi {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 43 67% 51%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 68%;
+    --accent: 30 89% 55%;
+    --accent-foreground: 0 0% 7%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 43 67% 51%;
+    --radius: 1rem;
+    --psi-gold: 43 67% 51%;
+    --psi-yellow: 45 87% 62%;
+    --psi-orange: 30 89% 55%;
+    --gradient-psi: linear-gradient(135deg, hsl(var(--psi-gold)) 0%, hsl(var(--psi-yellow)) 50%, hsl(var(--psi-orange)) 100%);
+    --shadow-psi: 0 12px 32px -16px hsl(var(--psi-gold) / 0.35);
+    font-family: 'Manrope', 'Inter', sans-serif;
+  }
+  .theme-psi h1, .theme-psi h2, .theme-psi h3 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
+
   * {
     @apply border-border;
   }
@@ -80,6 +109,20 @@
 }
 
 @layer components {
+  .psi-card {
+    @apply rounded-2xl border border-border bg-card p-6 transition-all duration-300;
+  }
+  .psi-card-interactive {
+    @apply hover:-translate-y-0.5 hover:border-primary/40;
+  }
+  .psi-gradient-text {
+    background: var(--gradient-psi);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .psi-gradient-bg { background: var(--gradient-psi); }
+
   .neon-text {
     @apply text-primary;
     text-shadow: 0 0 10px hsl(var(--primary) / 0.8), 0 0 20px hsl(var(--primary) / 0.5);

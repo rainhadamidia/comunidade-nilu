@@ -60,6 +60,11 @@ export default {
           purple: "hsl(var(--neon-purple))",
           orange: "hsl(var(--neon-orange))",
         },
+        psi: {
+          gold: "hsl(var(--psi-gold))",
+          yellow: "hsl(var(--psi-yellow))",
+          orange: "hsl(var(--psi-orange))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -79,6 +84,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "sans-serif"],
         display: ["Space Grotesk", "sans-serif"],
+        psi: ["Manrope", "Inter", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

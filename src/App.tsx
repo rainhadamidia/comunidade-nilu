@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { PresenceProvider } from "@/hooks/usePresence";
 import { PointsToast } from "@/components/PointsToast";
@@ -23,6 +23,8 @@ import AnnualChallenges from "./pages/AnnualChallenges";
 import Admin from "./pages/Admin";
 import Feed from "./pages/Feed";
 import Ranking from "./pages/Ranking";
+import { PsiLayout } from "@/features/psi/components/PsiLayout";
+import PsiArea from "./pages/psi/PsiArea";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -54,6 +56,10 @@ const App = () => (
             <Route path="/personalities" element={<Personalities />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/admin" element={<Admin />} />
+                        <Route path="/psi" element={<PsiLayout />}>
+              <Route index element={<Navigate to="/psi/mapa" replace />} />
+              <Route path=":area" element={<PsiArea />} />
+            </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
