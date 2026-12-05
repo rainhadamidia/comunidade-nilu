@@ -25,6 +25,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["content_category"]
           created_at?: string
@@ -52,18 +53,19 @@ export type Database = {
           created_at: string
           dominante: string
           id: string
-          respostas: Json
-          scores: Json
+          respostas: NonNullable<Json>
+          scores: NonNullable<Json>
           secundario: string
           terciario: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dominante: string
           id?: string
-          respostas: Json
-          scores: Json
+          respostas: NonNullable<Json>
+          scores: NonNullable<Json>
           secundario: string
           terciario: string
           user_id: string
@@ -72,8 +74,8 @@ export type Database = {
           created_at?: string
           dominante?: string
           id?: string
-          respostas?: Json
-          scores?: Json
+          respostas?: NonNullable<Json>
+          scores?: NonNullable<Json>
           secundario?: string
           terciario?: string
           user_id?: string
@@ -88,6 +90,7 @@ export type Database = {
           relato: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -113,6 +116,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -143,6 +147,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -179,6 +184,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           created_at?: string
@@ -222,6 +228,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duracao_ms?: number | null
@@ -254,6 +261,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -285,6 +293,7 @@ export type Database = {
           tempo_usado_min: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dificuldades?: string | null
@@ -325,6 +334,7 @@ export type Database = {
           user_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: string
@@ -368,6 +378,7 @@ export type Database = {
           user_id: string
           valor_inicial: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao?: string | null
@@ -419,10 +430,11 @@ export type Database = {
           meta: string | null
           modo: string
           project_id: string | null
-          respostas: Json
+          respostas: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_id?: string | null
           bloqueio?: string | null
@@ -435,7 +447,7 @@ export type Database = {
           meta?: string | null
           modo?: string
           project_id?: string | null
-          respostas?: Json
+          respostas?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -451,7 +463,7 @@ export type Database = {
           meta?: string | null
           modo?: string
           project_id?: string | null
-          respostas?: Json
+          respostas?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -483,6 +495,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aprovado?: boolean
           conteudo: string
@@ -507,35 +520,36 @@ export type Database = {
       }
       psi_maps: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           completed_at: string | null
           created_at: string
           current_index: number
-          feedback: Json
+          feedback: NonNullable<Json>
           id: string
-          story: Json
+          story: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           completed_at?: string | null
           created_at?: string
           current_index?: number
-          feedback?: Json
+          feedback?: NonNullable<Json>
           id?: string
-          story?: Json
+          story?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           completed_at?: string | null
           created_at?: string
           current_index?: number
-          feedback?: Json
+          feedback?: NonNullable<Json>
           id?: string
-          story?: Json
+          story?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -551,6 +565,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           compartilha_diario?: boolean
           created_at?: string
@@ -579,6 +594,7 @@ export type Database = {
           participant_id: string
           texto: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -614,6 +630,7 @@ export type Database = {
           tema: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acoes_combinadas?: string | null
           bloqueios?: string | null
@@ -660,6 +677,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comentario?: string | null
           pattern_id: string
@@ -705,6 +723,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bloqueio?: string | null
           comentario?: string | null
@@ -777,29 +796,30 @@ export type Database = {
           created_at: string
           deadline: string | null
           descricao: string | null
-          details: Json
+          details: NonNullable<Json>
           id: string
           nome: string
           objetivo: string
           pci_result_id: string | null
-          planning: Json
+          planning: NonNullable<Json>
           prazo_dias: number
           prioridade: Database["public"]["Enums"]["psi_prioridade"]
           status: Database["public"]["Enums"]["psi_status"]
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           created_at?: string
           deadline?: string | null
           descricao?: string | null
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           nome: string
           objetivo: string
           pci_result_id?: string | null
-          planning?: Json
+          planning?: NonNullable<Json>
           prazo_dias?: number
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           status?: Database["public"]["Enums"]["psi_status"]
@@ -811,12 +831,12 @@ export type Database = {
           created_at?: string
           deadline?: string | null
           descricao?: string | null
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           nome?: string
           objetivo?: string
           pci_result_id?: string | null
-          planning?: Json
+          planning?: NonNullable<Json>
           prazo_dias?: number
           prioridade?: Database["public"]["Enums"]["psi_prioridade"]
           status?: Database["public"]["Enums"]["psi_status"]
@@ -842,6 +862,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           explicacao?: string | null
           reflexao?: string | null
@@ -874,6 +895,7 @@ export type Database = {
           titulo: string
           week_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -921,6 +943,7 @@ export type Database = {
           titulo: string
           unlocked_at: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -964,6 +987,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           created_at?: string
@@ -1007,6 +1031,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1037,6 +1062,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           available_at?: string | null
           challenge_id: string
@@ -1083,6 +1109,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1107,6 +1134,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -1147,11 +1175,17 @@ export type Database = {
         }
         Returns: boolean
       }
-      mentor_diary_participant_ids: { Args: never; Returns: string[] }
+      mentor_diary_participant_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       mentor_invite: { Args: { _email: string }; Returns: string }
-      mentor_participant_ids: { Args: never; Returns: string[] }
+      mentor_participant_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       my_mentor_links: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           compartilha_diario: boolean
           created_at: string
