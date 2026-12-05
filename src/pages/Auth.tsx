@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type InputHTMLAttributes } from 'react';
+import { useState, type InputHTMLAttributes } from 'react';
 import { Navigate } from 'react-router-dom';
 import { ArrowRight, Check, LockKeyhole } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,9 +7,9 @@ import { useAuth, type SignupDetails } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { loginSchema, recoverySchema, signupSchema } from './authValidation';
 import { AcceleratorBrand } from './ResetPassword';
+import brainGif from '@/assets/brain_synapses.gif.asset.json';
+import brainStatic from '@/assets/brain_synapses_static.webp.asset.json';
 
-const steps = ['VISÃO', 'METAS', 'PLANEJAMENTO', 'ESTRATÉGIA', 'FOCO', 'DISCIPLINA', 'CONSTÂNCIA', 'EXECUÇÃO', 'LIDERANÇA', 'COMUNICAÇÃO', 'TECNOLOGIA'];
-const outcomes = ['SUCESSO', 'CONQUISTA', 'RESULTADOS', 'VITÓRIA', 'PROSPERIDADE'];
 
 type Mode = 'entrar' | 'criar' | 'recuperar';
 type FieldName = 'firstName' | 'lastName' | 'phoneWhatsapp' | 'email' | 'companyName' | 'segment' | 'username' | 'password' | 'confirmPassword';
@@ -40,22 +40,22 @@ function Field({ label, error, className, ...props }: FieldProps) {
   );
 }
 
-function GoldenStaircase() {
+function SynapseBrain() {
   return (
-    <div className="auth-visual relative mx-auto w-full max-w-[590px]" role="img" aria-label="Escada dourada com degraus de visão a tecnologia, conduzindo a sucesso, conquista, resultados, vitória e prosperidade.">
-      <div className="auth-light" aria-hidden="true" />
-      <div className="auth-outcomes" aria-hidden="true">
-        {outcomes.map((outcome, index) => <span key={outcome} style={{ '--outcome': index } as CSSProperties}>{outcome}</span>)}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 top-20" aria-hidden="true">
-        {steps.map((step, index) => (
-          <div key={step} className="auth-stair-step" style={{ '--step': index } as CSSProperties}>
-            <span>{step}</span>
-          </div>
-        ))}
-      </div>
-      <div className="auth-horizon" aria-hidden="true" />
-    </div>
+    <picture className="relative mx-auto block w-full max-w-[560px]">
+      <source media="(prefers-reduced-motion: reduce)" srcSet={brainStatic.url} />
+      <img
+        src={brainGif.url}
+        width={520}
+        height={420}
+        decoding="async"
+        fetchPriority="high"
+        onError={(e) => { if (e.currentTarget.src !== new URL(brainStatic.url, window.location.href).href) e.currentTarget.src = brainStatic.url; }}
+        style={{ backgroundImage: `url(${brainStatic.url})` }}
+        className="auth-visual h-auto w-full bg-contain bg-center bg-no-repeat"
+        alt="Cérebro formado por conexões douradas que se acendem e se multiplicam, representando consciência e evolução."
+      />
+    </picture>
   );
 }
 
@@ -134,7 +134,7 @@ export default function Auth() {
         <section className="flex flex-col px-5 pb-2 pt-6 sm:px-10 lg:min-h-screen lg:px-12 lg:py-9 xl:px-20">
           <AcceleratorBrand />
           <div className="flex flex-1 flex-col items-center justify-center pb-2 pt-4 lg:pb-8 lg:pt-2">
-            <GoldenStaircase />
+            <SynapseBrain />
             <p className="relative z-10 mt-5 text-center text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
               Crescimento pessoal <span className="mx-2 text-primary">·</span> profissional <span className="mx-2 text-primary">·</span> empresarial
             </p>
