@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Navigate, Outlet } from 'react-router-dom';
 import { LogOut, Users } from 'lucide-react';
 import { useMyRoles } from '../mentor/api';
 import { MentorIALauncher } from '../inteligencia/MentorIALauncher';
@@ -9,8 +9,10 @@ import { PsiLogo } from './PsiLogo';
 
 /** Estrutura do participante: menu lateral no desktop, barra inferior no celular. */
 export function PsiLayout() {
-  const { user, logout } = useAuth();
+  const { user, isLoading, logout } = useAuth();
   const roles = useMyRoles(user?.id);
+  if (isLoading) return <div className="theme-psi min-h-screen bg-background flex items-center justify-center"><PsiLogo /></div>;
+  if (!user) return <Navigate to="/auth" replace />;
   const sair = user && (
     <button type="button" onClick={logout} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><LogOut className="h-4 w-4" />Sair</button>
   );

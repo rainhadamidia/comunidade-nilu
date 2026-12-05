@@ -7,7 +7,7 @@ import { useAuth, type SignupDetails } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { loginSchema, recoverySchema, signupSchema } from './authValidation';
 import { AcceleratorBrand } from './ResetPassword';
-import brainGif from '@/assets/brain_synapses.gif.asset.json';
+import brainGif from '@/assets/brain_synapses_animated.webp.asset.json';
 import brainStatic from '@/assets/brain_synapses_static.webp.asset.json';
 
 
