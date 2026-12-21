@@ -217,6 +217,34 @@ export type Database = {
           },
         ]
       }
+      psi_activity_log: {
+        Row: {
+          created_at: string
+          descricao: string
+          id: number
+          ref_id: string | null
+          tipo: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          descricao: string
+          id?: never
+          ref_id?: string | null
+          tipo: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          descricao?: string
+          id?: never
+          ref_id?: string | null
+          tipo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       psi_ai_logs: {
         Row: {
           created_at: string
@@ -932,6 +960,31 @@ export type Database = {
           },
         ]
       }
+      psi_usage_sessions: {
+        Row: {
+          active_seconds: number
+          id: string
+          last_seen_at: string
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active_seconds?: number
+          id: string
+          last_seen_at?: string
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          active_seconds?: number
+          id?: string
+          last_seen_at?: string
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       psi_weeks: {
         Row: {
           completed_at: string | null
@@ -1168,6 +1221,35 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_daily_report: {
+        Args: { _from: string; _to: string; _user?: string }
+        Returns: {
+          atividades: number
+          dia: string
+          segundos_uso: number
+          tarefas_concluidas: number
+          user_id: string
+        }[]
+      }
+      admin_users_report: {
+        Args: { _from: string; _to: string }
+        Returns: {
+          atividades: number
+          criado_em: string
+          dias_ativos: number
+          email: string
+          empresa: string
+          nome: string
+          segundos_uso: number
+          tarefas_atrasadas: number
+          tarefas_concluidas: number
+          tarefas_nao_concluidas: number
+          tarefas_pendentes: number
+          ultimo_acesso: string
+          ultimo_sinal: string
+          user_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1194,6 +1276,7 @@ export type Database = {
           status: string
         }[]
       }
+      psi_track_heartbeat: { Args: { _session_id: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user" | "mentor"

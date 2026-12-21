@@ -19,6 +19,11 @@ import { MentorLayout } from "@/features/psi/mentor/MentorLayout";
 const MentorDashboard = lazy(() => import("./pages/mentor/MentorDashboard"));
 const MentorParticipantes = lazy(() => import("./pages/mentor/MentorParticipantes"));
 const MentorParticipante = lazy(() => import("./pages/mentor/MentorParticipante"));
+import { AdminLayout } from "@/features/psi/admin/AdminLayout";
+import { UsageTracker } from "@/features/psi/admin/UsageTracker";
+const AdminUsuarios = lazy(() => import("./pages/admin/AdminUsuarios"));
+const AdminHistorico = lazy(() => import("./pages/admin/AdminHistorico"));
+const AdminUsuario = lazy(() => import("./pages/admin/AdminUsuario"));
 
 const queryClient = new QueryClient();
 
@@ -28,6 +33,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <UsageTracker />
         <BrowserRouter>
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
@@ -46,6 +52,11 @@ const App = () => (
               <Route index element={<MentorDashboard />} />
               <Route path="participantes" element={<MentorParticipantes />} />
               <Route path="participantes/:id" element={<MentorParticipante />} />
+            </Route>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminUsuarios />} />
+              <Route path="historico" element={<AdminHistorico />} />
+              <Route path="usuarios/:id" element={<AdminUsuario />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
