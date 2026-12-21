@@ -222,6 +222,8 @@ export type Database = {
           created_at: string
           descricao: string
           id: number
+          item: string | null
+          project_id: string | null
           ref_id: string | null
           tipo: string
           user_id: string
@@ -231,6 +233,8 @@ export type Database = {
           created_at?: string
           descricao: string
           id?: never
+          item?: string | null
+          project_id?: string | null
           ref_id?: string | null
           tipo: string
           user_id: string
@@ -239,6 +243,8 @@ export type Database = {
           created_at?: string
           descricao?: string
           id?: never
+          item?: string | null
+          project_id?: string | null
           ref_id?: string | null
           tipo?: string
           user_id?: string
@@ -1276,6 +1282,19 @@ export type Database = {
           status: string
         }[]
       }
+      psi_log_event: {
+        Args: {
+          _desc: string
+          _item: string
+          _project: string
+          _ref: string
+          _throttle?: string
+          _tipo: string
+          _user: string
+        }
+        Returns: undefined
+      }
+      psi_status_label: { Args: { _s: string }; Returns: string }
       psi_track_heartbeat: { Args: { _session_id: string }; Returns: undefined }
     }
     Enums: {

@@ -148,6 +148,13 @@
       "when": 1797862026837,
       "tag": "0020_conteudos_restrict_read",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797863240876,
+      "tag": "0021_admin_mirror_and_full_activity_log",
+      "breakpoints": true
     }
   ]
 }

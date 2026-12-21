@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultPeriod, fmtDuration, isOnline, taskSituation, toCsv } from './engine';
+import { EVENT_GROUPS, TIPO_LABEL, defaultPeriod, fmtDuration, groupByDay, isOnline, taskSituation, toCsv } from './engine';
 
 describe('painel administrativo', () => {
   it('online só com sinal de uso nos últimos 2 minutos', () => {
@@ -29,5 +29,15 @@ describe('painel administrativo', () => {
   it('gera CSV seguro', () => {
     const csv = toCsv(['Nome', 'Tempo'], [['Ana; "Bia"', 5], ['=SOMA(A1)', null]]);
     expect(csv).toBe('\uFEFFNome;Tempo\r\n"Ana; ""Bia""";5\r\n\'=SOMA(A1);');
+  });
+  it('todo tipo de evento tem nome e pertence a exatamente um filtro da linha do tempo', () => {
+    const agrupados = Object.values(EVENT_GROUPS).flatMap((g) => g.tipos);
+    expect([...agrupados].sort()).toEqual(Object.keys(TIPO_LABEL).sort());
+    expect(new Set(agrupados).size).toBe(agrupados.length);
+  });
+  it('agrupa a linha do tempo por dia no horário de Brasília', () => {
+    const g = groupByDay([{ created_at: '2026-12-21T02:30:00Z' }, { created_at: '2026-12-20T23:00:00Z' }, { created_at: '2026-12-20T12:00:00Z' }]);
+    expect(g.map((x) => [x.dia, x.rows.length])).toEqual([['2026-12-20', 3]]);
+    expect(groupByDay([{ created_at: '2026-12-21T12:00:00Z' }, { created_at: '2026-12-20T12:00:00Z' }]).map((x) => x.dia)).toEqual(['2026-12-21', '2026-12-20']);
   });
 });

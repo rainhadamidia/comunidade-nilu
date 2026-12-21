@@ -44,3 +44,39 @@ function csvCell(v: Cell): string {
 export function toCsv(headers: string[], rows: Cell[][]): string {
   return '\uFEFF' + [headers, ...rows].map((r) => r.map(csvCell).join(';')).join('\r\n');
 }
+
+/** Nome de cada tipo de evento do histórico. */
+export const TIPO_LABEL: Record<string, string> = {
+  acesso: 'Acesso',
+  projeto_criado: 'Projeto criado', projeto_editado: 'Projeto editado', projeto_status: 'Situação do projeto', aprendizado: 'Aprendizado',
+  etapa_concluida: 'Etapa concluída', etapa_reaberta: 'Etapa reaberta',
+  tarefa_criada: 'Tarefa criada', tarefa_editada: 'Tarefa editada', tarefa_atualizada: 'Tarefa atualizada', tarefa_concluida: 'Tarefa concluída', tarefa_excluida: 'Tarefa excluída',
+  indicador: 'Registro de indicador', indicador_criado: 'Indicador criado', indicador_alterado: 'Indicador alterado', indicador_excluido: 'Indicador excluído',
+  indicador_registro_excluido: 'Registro de indicador excluído', planejamento_indicadores: 'Indicadores do planejamento',
+  diario: 'Diário de Bordo', diario_editado: 'Diário editado', diario_excluido: 'Diário excluído', padrao_resposta: 'Padrão do diário',
+  mapa_iniciado: 'Meu Mapa iniciado', mapa_atualizado: 'Meu Mapa atualizado', mapa_concluido: 'Meu Mapa concluído',
+  sinal_resposta: 'Sinal de atenção', mentor_vinculo: 'Mentor', mentor_ia: 'Mentor IA', cadastro: 'Cadastro', cadastro_atualizado: 'Cadastro alterado',
+};
+
+/** Filtro "tipo de atividade" da linha do tempo: cada grupo reúne os eventos de uma área do app. */
+export const EVENT_GROUPS: Record<string, { label: string; tipos: string[] }> = {
+  acesso: { label: 'Acessos', tipos: ['acesso'] },
+  projeto: { label: 'Projetos', tipos: ['projeto_criado', 'projeto_editado', 'projeto_status', 'aprendizado'] },
+  etapa: { label: 'Etapas', tipos: ['etapa_concluida', 'etapa_reaberta'] },
+  tarefa: { label: 'Tarefas', tipos: ['tarefa_criada', 'tarefa_editada', 'tarefa_atualizada', 'tarefa_concluida', 'tarefa_excluida'] },
+  indicador: { label: 'Indicadores', tipos: ['indicador', 'indicador_criado', 'indicador_alterado', 'indicador_excluido', 'indicador_registro_excluido', 'planejamento_indicadores'] },
+  diario: { label: 'Diário de Bordo', tipos: ['diario', 'diario_editado', 'diario_excluido', 'padrao_resposta'] },
+  mapa: { label: 'Meu Mapa', tipos: ['mapa_iniciado', 'mapa_atualizado', 'mapa_concluido'] },
+  outros: { label: 'Outras interações', tipos: ['sinal_resposta', 'mentor_vinculo', 'mentor_ia', 'cadastro', 'cadastro_atualizado'] },
+};
+
+/** Agrupa eventos (já do mais novo para o mais antigo) por dia, no horário de Brasília. */
+export function groupByDay<T extends { created_at: string }>(rows: T[]): { dia: string; rows: T[] }[] {
+  const out: { dia: string; rows: T[] }[] = [];
+  for (const r of rows) {
+    const dia = dayInSaoPaulo(new Date(r.created_at));
+    const last = out[out.length - 1];
+    if (last?.dia === dia) last.rows.push(r); else out.push({ dia, rows: [r] });
+  }
+  return out;
+}

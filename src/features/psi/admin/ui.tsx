@@ -8,16 +8,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { downloadBlob } from '@/lib/download';
 import { cn } from '@/lib/utils';
 import type { ActivityRow, DailyRow } from './api';
-import { dayInSaoPaulo, defaultPeriod, fmtDuration, isDay, toCsv } from './engine';
+import { TIPO_LABEL, dayInSaoPaulo, defaultPeriod, fmtDuration, isDay, toCsv } from './engine';
 
 export const fmtDay = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 export const fmtDateTime = (iso: string | null) => iso
   ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Nunca';
 
-export const TIPO_LABEL: Record<string, string> = {
-  tarefa_criada: 'Tarefa criada', tarefa_concluida: 'Tarefa concluída', tarefa_atualizada: 'Tarefa atualizada',
-  diario: 'Diário de Bordo', indicador: 'Indicador', projeto_criado: 'Projeto criado', mapa_concluido: 'Meu Mapa',
-};
+export { TIPO_LABEL };
 
 /** Período do relatório, guardado no endereço da página. */
 export function usePeriod() {
@@ -123,7 +120,7 @@ export const dailyCsv = (rows: DailyRow[], names: Map<string, string>) => ({
   headers: ['Dia', 'Usuário', 'Tempo de uso (min)', 'Tarefas concluídas', 'Atividades'],
   rows: rows.map((r) => [r.dia, names.get(r.user_id) ?? '', Math.round(Number(r.segundos_uso) / 60), r.tarefas_concluidas, r.atividades]),
 });
-export const activitiesCsv = (rows: ActivityRow[], names: Map<string, string>) => ({
-  headers: ['Data e hora', 'Usuário', 'Tipo', 'Descrição'],
-  rows: rows.map((a) => [fmtDateTime(a.created_at), names.get(a.user_id) ?? '', TIPO_LABEL[a.tipo] ?? a.tipo, a.descricao]),
+export const activitiesCsv = (rows: ActivityRow[], names: Map<string, string>, projects?: Map<string, string>) => ({
+  headers: ['Data e hora', 'Usuário', 'Ação', 'Descrição', 'Item relacionado', 'Projeto'],
+  rows: rows.map((a) => [fmtDateTime(a.created_at), names.get(a.user_id) ?? '', TIPO_LABEL[a.tipo] ?? a.tipo, a.descricao, a.item, (a.project_id && projects?.get(a.project_id)) || '']),
 });
