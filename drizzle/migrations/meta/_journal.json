@@ -141,6 +141,13 @@
       "when": 1797861842360,
       "tag": "0019_admin_monitoring_tighten_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797862026837,
+      "tag": "0020_conteudos_restrict_read",
+      "breakpoints": true
     }
   ]
 }
